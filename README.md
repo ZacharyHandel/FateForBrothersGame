@@ -17,6 +17,7 @@ Open `project.godot` with Godot 4.2 or later and press **F6** or **F5**. The cur
 | Action | Input |
 |---|---|
 | Move | WASD or arrow keys |
+| Sprint | Hold Shift |
 | Attack (reserved) | Left mouse button or J |
 | Interact (reserved) | E |
 | Dodge (reserved) | Space |
