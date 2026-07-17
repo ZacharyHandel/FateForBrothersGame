@@ -1,0 +1,146 @@
+[gd_scene load_steps=7 format=3 uid="uid://cm347qkt0skno"]
+
+[ext_resource type="PackedScene" uid="uid://cln8pgaxvn2q3" path="res://scenes/characters/player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_top_bottom"]
+size = Vector2(1024, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_sides"]
+size = Vector2(32, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_crate"]
+size = Vector2(80, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_stone"]
+size = Vector2(120, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_pillar"]
+size = Vector2(54, 54)
+
+[node name="Main" type="Node2D"]
+
+[node name="TestArena" type="Node2D" parent="."]
+
+[node name="Ground" type="Polygon2D" parent="TestArena"]
+color = Color(0.149, 0.247, 0.208, 1)
+polygon = PackedVector2Array(64, 64, 1088, 64, 1088, 584, 64, 584)
+
+[node name="Border" type="Line2D" parent="TestArena"]
+points = PackedVector2Array(64, 64, 1088, 64, 1088, 584, 64, 584, 64, 64)
+width = 4.0
+default_color = Color(0.427, 0.561, 0.459, 1)
+
+[node name="ArenaTitle" type="Label" parent="TestArena"]
+offset_left = 88.0
+offset_top = 82.0
+offset_right = 535.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.851, 0.788, 0.58, 1)
+theme_override_font_sizes/font_size = 20
+text = "AIRGÍALLA — MOVEMENT PROVING GROUND"
+
+[node name="Boundaries" type="StaticBody2D" parent="TestArena"]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="TestArena/Boundaries"]
+position = Vector2(576, 48)
+shape = SubResource("RectangleShape_top_bottom")
+
+[node name="Bottom" type="CollisionShape2D" parent="TestArena/Boundaries"]
+position = Vector2(576, 600)
+shape = SubResource("RectangleShape_top_bottom")
+
+[node name="Left" type="CollisionShape2D" parent="TestArena/Boundaries"]
+position = Vector2(48, 324)
+shape = SubResource("RectangleShape_sides")
+
+[node name="Right" type="CollisionShape2D" parent="TestArena/Boundaries"]
+position = Vector2(1104, 324)
+shape = SubResource("RectangleShape_sides")
+
+[node name="Obstacles" type="StaticBody2D" parent="TestArena"]
+collision_mask = 0
+
+[node name="CrateVisual" type="Polygon2D" parent="TestArena/Obstacles"]
+position = Vector2(300, 230)
+color = Color(0.337, 0.275, 0.22, 1)
+polygon = PackedVector2Array(-40, -24, 40, -24, 40, 24, -40, 24)
+
+[node name="Crate" type="CollisionShape2D" parent="TestArena/Obstacles"]
+position = Vector2(300, 230)
+shape = SubResource("RectangleShape_crate")
+
+[node name="StoneVisual" type="Polygon2D" parent="TestArena/Obstacles"]
+position = Vector2(800, 420)
+color = Color(0.282, 0.337, 0.29, 1)
+polygon = PackedVector2Array(-60, -20, -44, -32, 38, -32, 60, -13, 52, 25, 24, 32, -47, 27)
+
+[node name="Stone" type="CollisionShape2D" parent="TestArena/Obstacles"]
+position = Vector2(800, 420)
+shape = SubResource("RectangleShape_stone")
+
+[node name="PillarVisual" type="Polygon2D" parent="TestArena/Obstacles"]
+position = Vector2(760, 180)
+color = Color(0.404, 0.325, 0.235, 1)
+polygon = PackedVector2Array(-27, -27, 27, -27, 27, 27, -27, 27)
+
+[node name="Pillar" type="CollisionShape2D" parent="TestArena/Obstacles"]
+position = Vector2(760, 180)
+shape = SubResource("RectangleShape_pillar")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(576, 340)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 450.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.949, 0.875, 0.616, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "FATE FOR BROTHERS"
+
+[node name="Controls" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 54.0
+offset_right = 430.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0.78, 0.84, 0.79, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "Move: WASD or Arrow Keys"
+
+[node name="StatusPanel" type="ColorRect" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -278.0
+offset_top = -72.0
+offset_right = -24.0
+offset_bottom = -24.0
+color = Color(0.04, 0.075, 0.067, 0.88)
+
+[node name="Status" type="Label" parent="HUD/StatusPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 7.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.72, 0.82, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "Vertical Slice Scaffold
+Movement and collision online"

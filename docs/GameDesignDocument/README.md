@@ -1,1 +1,0 @@
-This is the game design document for Fate for Brothers

@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://cln8pgaxvn2q3"]
+
+[ext_resource type="Script" path="res://scripts/characters/player.gd" id="1_player"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 14.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_player")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Shadow" type="Polygon2D" parent="Visuals"]
+position = Vector2(0, 10)
+color = Color(0.03, 0.05, 0.05, 0.35)
+polygon = PackedVector2Array(-17, 0, -14, -5, -7, -8, 7, -8, 14, -5, 17, 0, 14, 5, 7, 8, -7, 8, -14, 5)
+
+[node name="Body" type="Polygon2D" parent="Visuals"]
+color = Color(0.192, 0.357, 0.294, 1)
+polygon = PackedVector2Array(0, -15, 8, -13, 13, -8, 15, 0, 13, 8, 8, 13, 0, 15, -8, 13, -13, 8, -15, 0, -13, -8, -8, -13)
+
+[node name="Head" type="Polygon2D" parent="Visuals"]
+position = Vector2(0, -2)
+color = Color(0.843, 0.725, 0.557, 1)
+polygon = PackedVector2Array(0, -11, 6, -9, 10, -5, 11, 0, 9, 6, 5, 10, 0, 11, -5, 10, -9, 6, -11, 0, -10, -5, -6, -9)
+
+[node name="FacingMarker" type="Polygon2D" parent="Visuals"]
+position = Vector2(0, 8)
+color = Color(0.961, 0.875, 0.616, 1)
+polygon = PackedVector2Array(-2, 0, 2, 0, 2, 12, 5, 12, 0, 18, -5, 12, -2, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
